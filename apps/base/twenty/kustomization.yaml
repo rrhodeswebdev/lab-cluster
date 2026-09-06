@@ -14,3 +14,6 @@ configMapGenerator:
   - name: twenty-env
     literals:
       - STORAGE_TYPE=local
+      # Logic functions are disabled unless a runtime is set; LOCAL runs
+      # them in-process (needed for the twenty-emailer app's HTTP routes).
+      - LOGIC_FUNCTION_TYPE=LOCAL
