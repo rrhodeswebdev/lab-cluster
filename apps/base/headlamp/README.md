@@ -5,8 +5,9 @@ Kubernetes web UI, installed from the official chart
 
 ## Access
 
-No hostname on purpose. The service is a NodePort, so the UI is at
-`http://<node-ip>:30080` from the LAN (staging: http://192.168.1.188:30080).
+LAN-only. The ingress host is set in `apps/<env>/headlamp` (staging:
+http://headlamp.ryanrhodes.io), resolved by a DNS-only (grey cloud) Cloudflare
+A record pointing at the node's LAN IP. The NodePort (`:30080`) also works.
 
 ## Logging in
 
