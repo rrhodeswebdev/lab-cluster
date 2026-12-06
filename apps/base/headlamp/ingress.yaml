@@ -1,0 +1,20 @@
+# Host is patched per environment in apps/<env>/headlamp.
+# LAN-only via traefik over plain HTTP. Deliberately not routed through the
+# Cloudflare tunnel: login tokens are cluster-admin.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: headlamp
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: placeholder.invalid
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: headlamp
+                port:
+                  number: 80
