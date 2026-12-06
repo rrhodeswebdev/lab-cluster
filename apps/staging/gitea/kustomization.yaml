@@ -1,0 +1,23 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: gitea
+resources:
+  - ../../base/gitea
+patches:
+  - target:
+      kind: Ingress
+      name: gitea
+    patch: |
+      - op: replace
+        path: /spec/rules/0/host
+        value: gitea.ryanrhodes.io
+  - target:
+      kind: HelmRelease
+      name: gitea
+    patch: |
+      - op: add
+        path: /spec/values/gitea/config/server/DOMAIN
+        value: gitea.ryanrhodes.io
+      - op: add
+        path: /spec/values/gitea/config/server/ROOT_URL
+        value: http://gitea.ryanrhodes.io/

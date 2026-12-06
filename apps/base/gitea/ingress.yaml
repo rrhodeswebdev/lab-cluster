@@ -1,0 +1,19 @@
+# Host is patched per environment in apps/<env>/gitea.
+# LAN-only: plain HTTP via traefik, not routed through the Cloudflare tunnel.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: gitea
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: placeholder.invalid
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: gitea-http
+                port:
+                  number: 3000
