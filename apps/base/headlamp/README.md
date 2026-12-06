@@ -5,12 +5,8 @@ Kubernetes web UI, installed from the official chart
 
 ## Access
 
-No ingress on purpose: the UI is only reachable through a port-forward.
-
-```sh
-kubectl -n headlamp port-forward svc/headlamp 8080:80
-# then open http://localhost:8080
-```
+No hostname on purpose. The service is a NodePort, so the UI is at
+`http://<node-ip>:30080` from the LAN (staging: http://192.168.1.188:30080).
 
 ## Logging in
 
@@ -21,5 +17,6 @@ ServiceAccount bound to `cluster-admin`; mint a short-lived token for it:
 kubectl -n headlamp create token headlamp --duration=24h
 ```
 
-Anyone holding that token has full cluster access. Don't add an ingress or a
-tunnel route without OIDC or Cloudflare Access in front of it.
+Anyone holding that token has full cluster access, and the port is open to the
+whole LAN. Don't add an ingress or a tunnel route without OIDC or Cloudflare
+Access in front of it.
