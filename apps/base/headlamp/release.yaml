@@ -20,4 +20,4 @@ spec:
         kind: HelmRepository
         name: headlamp
   # Chart defaults: a "headlamp" ServiceAccount bound to cluster-admin, used to
-  # mint login tokens (see README). Ingress lives in ingress.yaml, not values.
+  # mint login tokens (see README). No ingress: reach it via port-forward.

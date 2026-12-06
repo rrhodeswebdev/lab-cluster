@@ -3,11 +3,3 @@ kind: Kustomization
 namespace: headlamp
 resources:
   - ../../base/headlamp
-patches:
-  - target:
-      kind: Ingress
-      name: headlamp
-    patch: |
-      - op: replace
-        path: /spec/rules/0/host
-        value: headlamp-staging.graced.studio
