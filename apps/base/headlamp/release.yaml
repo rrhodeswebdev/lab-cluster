@@ -20,8 +20,4 @@ spec:
         kind: HelmRepository
         name: headlamp
   # Chart defaults: a "headlamp" ServiceAccount bound to cluster-admin, used to
-  # mint login tokens (see README). No hostname: LAN access via a fixed NodePort.
-  values:
-    service:
-      type: NodePort
-      nodePort: 30080
+  # mint login tokens (see README). LAN access via ingress.yaml.

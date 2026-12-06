@@ -7,7 +7,7 @@ Kubernetes web UI, installed from the official chart
 
 LAN-only. The ingress host is set in `apps/<env>/headlamp` (staging:
 http://headlamp.ryanrhodes.io), resolved by a DNS-only (grey cloud) Cloudflare
-A record pointing at the node's LAN IP. The NodePort (`:30080`) also works.
+A record pointing at the node's LAN IP, or an `/etc/hosts` entry.
 
 ## Logging in
 
@@ -18,6 +18,6 @@ ServiceAccount bound to `cluster-admin`; mint a short-lived token for it:
 kubectl -n headlamp create token headlamp --duration=24h
 ```
 
-Anyone holding that token has full cluster access, and the port is open to the
-whole LAN. Don't add an ingress or a tunnel route without OIDC or Cloudflare
-Access in front of it.
+Anyone holding that token has full cluster access. Keep it LAN-only: don't
+route it through the Cloudflare tunnel without OIDC or Cloudflare Access in
+front of it.
