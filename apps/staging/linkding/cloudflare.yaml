@@ -11,6 +11,10 @@ spec:
     metadata:
       labels:
         app: cloudflared
+      annotations:
+        # cloudflared only reads its config at startup. Bump this whenever the
+        # ConfigMap below changes so the pods restart.
+        config-revision: "2"
     spec:
       containers:
       - name: cloudflared
@@ -79,6 +83,8 @@ data:
     ingress:
     - hostname: linkding.ryanrhodes.dev
       service: http://linkding:9090
+    - hostname: gitea.ryanrhodes.dev
+      service: http://gitea-http.gitea.svc.cluster.local:3000
 
     # This rule sends traffic to the built-in hello-world HTTP server. This can help debug connectivity
     # issues. If hello.example.com resolves and tunnel.example.com does not, then the problem is

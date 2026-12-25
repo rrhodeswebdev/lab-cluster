@@ -6,16 +6,18 @@ on SQLite. The chart's default Postgres-HA and Valkey cluster are turned off.
 
 ## Access
 
-LAN-only. The ingress host and Gitea's `ROOT_URL` are set in
-`apps/<env>/gitea` (staging: https://gitea.ryanrhodes.dev). The hostname
-resolves through a DNS-only (grey cloud) Cloudflare A record that points at
-the node's LAN IP, or through an `/etc/hosts` entry.
+Public, through the Cloudflare tunnel that also serves linkding. The hostname
+is routed in `apps/staging/linkding/cloudflare.yaml`, and Gitea's `ROOT_URL`
+is set in `apps/<env>/gitea` (staging: https://gitea.ryanrhodes.dev).
+Cloudflare terminates HTTPS, so there is no ingress or certificate here.
 
-HTTP redirects to HTTPS. cert-manager issues the certificate from Let's Encrypt;
-see `infrastructure/controllers/cert-manager`.
+The hostname needs a proxied (orange cloud) CNAME in Cloudflare with the same
+target as `linkding`.
 
-Clone over HTTPS. SSH is turned off because the chart's ssh Service isn't
-exposed outside the cluster.
+Anonymous visitors only see the login page. Clone over HTTPS with a Gitea
+access token. SSH is turned off because the tunnel only carries HTTP.
+Cloudflare's free plan limits each upload to 100 MB, so very large pushes can
+fail.
 
 ## Admin user
 

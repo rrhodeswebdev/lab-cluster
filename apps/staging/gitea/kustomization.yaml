@@ -5,16 +5,6 @@ resources:
   - ../../base/gitea
 patches:
   - target:
-      kind: Ingress
-      name: gitea
-    patch: |
-      - op: replace
-        path: /spec/rules/0/host
-        value: gitea.ryanrhodes.dev
-      - op: replace
-        path: /spec/tls/0/hosts/0
-        value: gitea.ryanrhodes.dev
-  - target:
       kind: HelmRelease
       name: gitea
     patch: |
