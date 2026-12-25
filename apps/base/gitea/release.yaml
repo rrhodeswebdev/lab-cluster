@@ -45,7 +45,7 @@ spec:
           TYPE: level
         server:
           # DOMAIN/ROOT_URL are patched per environment in apps/<env>/gitea.
-          # No SSH: the ssh Service isn't reachable from the LAN; clone over HTTP.
+          # No SSH: the ssh Service isn't reachable from the LAN; clone over HTTPS.
           DISABLE_SSH: true
         service:
           DISABLE_REGISTRATION: true

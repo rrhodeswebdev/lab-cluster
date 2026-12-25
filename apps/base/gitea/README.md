@@ -7,11 +7,14 @@ on SQLite. The chart's default Postgres-HA and Valkey cluster are turned off.
 ## Access
 
 LAN-only. The ingress host and Gitea's `ROOT_URL` are set in
-`apps/<env>/gitea` (staging: http://gitea.ryanrhodes.io). The hostname
+`apps/<env>/gitea` (staging: https://gitea.ryanrhodes.dev). The hostname
 resolves through a DNS-only (grey cloud) Cloudflare A record that points at
 the node's LAN IP, or through an `/etc/hosts` entry.
 
-Clone over HTTP. SSH is turned off because the chart's ssh Service isn't
+HTTP redirects to HTTPS. cert-manager issues the certificate from Let's Encrypt;
+see `infrastructure/controllers/cert-manager`.
+
+Clone over HTTPS. SSH is turned off because the chart's ssh Service isn't
 exposed outside the cluster.
 
 ## Admin user

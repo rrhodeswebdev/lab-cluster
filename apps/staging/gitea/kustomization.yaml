@@ -10,14 +10,17 @@ patches:
     patch: |
       - op: replace
         path: /spec/rules/0/host
-        value: gitea.ryanrhodes.io
+        value: gitea.ryanrhodes.dev
+      - op: replace
+        path: /spec/tls/0/hosts/0
+        value: gitea.ryanrhodes.dev
   - target:
       kind: HelmRelease
       name: gitea
     patch: |
       - op: add
         path: /spec/values/gitea/config/server/DOMAIN
-        value: gitea.ryanrhodes.io
+        value: gitea.ryanrhodes.dev
       - op: add
         path: /spec/values/gitea/config/server/ROOT_URL
-        value: http://gitea.ryanrhodes.io/
+        value: https://gitea.ryanrhodes.dev/
